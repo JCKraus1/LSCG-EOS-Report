@@ -188,7 +188,13 @@ export const ShiftForm: React.FC<ShiftFormProps> = ({ onOpenHtmlModal, onOpenGui
         setContractor(draft.contractor || '');
         setInspector(draft.inspector || '');
         setSubmittedBy(draft.submittedBy || '');
-        setDrillFootage(draft.drillFootage !== undefined ? String(draft.drillFootage) : (draft.totalFootage || '0'));
+        setDrillFootage(
+          draft.activityType === 'fiber'
+            ? '0'
+            : draft.drillFootage !== undefined
+              ? String(draft.drillFootage)
+              : draft.totalFootage || '0'
+        );
         setStartAddress(draft.startAddress || '');
         setEndAddress(draft.endAddress || '');
         setActivityType(draft.activityType || 'construction');
@@ -336,13 +342,13 @@ export const ShiftForm: React.FC<ShiftFormProps> = ({ onOpenHtmlModal, onOpenGui
     }
 
     return {
-      drillFootage: parseQty(drillFootage),
+      drillFootage: activityType === 'fiber' ? 0 : parseQty(drillFootage),
       tobyBoxes: tobyCount,
       daps: dapCount,
       handHoles: handHoleCount,
       fdh: fdhCount
     };
-  }, [activities, drillFootage]);
+  }, [activities, drillFootage, activityType]);
 
   const handleClearForm = () => {
     clearDraftFromStorage();
@@ -393,7 +399,7 @@ export const ShiftForm: React.FC<ShiftFormProps> = ({ onOpenHtmlModal, onOpenGui
     inspector,
     submittedBy,
     vendor: 'ITG Communications',
-    totalFootage: drillFootage,
+    totalFootage: activityType === 'fiber' ? '0' : drillFootage,
     quantities: computedQuantities,
     startAddress,
     endAddress,
@@ -457,7 +463,9 @@ export const ShiftForm: React.FC<ShiftFormProps> = ({ onOpenHtmlModal, onOpenGui
       .filter((a) => a.description && ACTIVITY_DESCRIPTIONS.includes(a.description as any))
       .map((a) => `• ${a.description}: ${a.quantity || '0'}${a.material ? ` (${a.material})` : ''}`);
     const footageByMethodText = [
-      drillFootage && drillFootage !== '0' ? `• Drill Footage: ${drillFootage} ft` : '',
+      activityType !== 'fiber' && drillFootage && drillFootage !== '0'
+        ? `• Drill Footage: ${drillFootage} ft`
+        : '',
       ...footageLines
     ]
       .filter(Boolean)
@@ -898,7 +906,10 @@ export const ShiftForm: React.FC<ShiftFormProps> = ({ onOpenHtmlModal, onOpenGui
             </button>
             <button
               type="button"
-              onClick={() => setActivityType('fiber')}
+              onClick={() => {
+                setActivityType('fiber');
+                setDrillFootage('0');
+              }}
               className={`px-3 py-1 text-[11px] font-bold rounded transition ${
                 activityType === 'fiber'
                   ? 'bg-white text-[#1e7aaa] shadow-sm'

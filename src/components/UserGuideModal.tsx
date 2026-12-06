@@ -205,7 +205,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({ isOpen, onClose 
             <div class="doc-metadata">
               <div> Tillman Fiber Project </div>
               <div> Document Ref: ITG-EOD-01 </div>
-              <div> Version 2.6 • November 2026 </div>
+              <div> Version 2.6.1 • December 2026 </div>
             </div>
           </div>
           
