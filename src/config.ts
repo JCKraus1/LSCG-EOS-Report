@@ -98,8 +98,10 @@ export const CONTRACTORS: ContractorEntry[] = [
   },
   {
     name: 'GN Systems',
-    contacts: ['Brett'],
-    emails: ['brett@gnsystemsinc.com']
+    contacts: ['Brett', 'Daniela'],
+    emails: ['brett@gnsystemsinc.com',
+            'daniela@gnsystemsinc.com',
+            'pmo@gnsystemsinc.com']
   },
   {
     name: 'GulfStream',
@@ -145,8 +147,9 @@ export const CONTRACTORS: ContractorEntry[] = [
   },
   {
     name: 'North Path Corp',
-    contacts: ['Antonio'],
-    emails: ['antonio.Northpath@gmail.com']
+    contacts: ['Antonio', 'Max'],
+    emails: ['antonio.mtx@gmail.com',
+             'max.mtx@gmail.com']
   },
   {
     name: 'OB Telecom',
