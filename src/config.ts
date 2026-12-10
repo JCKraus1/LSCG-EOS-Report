@@ -148,8 +148,8 @@ export const CONTRACTORS: ContractorEntry[] = [
   {
     name: 'North Path Corp',
     contacts: ['Antonio', 'Max'],
-    emails: ['antonio.mtx@gmail.com',
-             'max.mtx@gmail.com']
+    emails: ['antonio.mtxfiber@gmail.com',
+             'max.mtxfiber@gmail.com']
   },
   {
     name: 'OB Telecom',
